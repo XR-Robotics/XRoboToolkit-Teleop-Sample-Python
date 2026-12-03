@@ -104,6 +104,20 @@ python scripts/hardware/teleop_r1lite_hardware.py
 
 This script initializes the [`GalaxeaR1LiteTeleopController`](xrobotoolkit_teleop/hardware/galaxea_r1_lite_teleop_controller.py) for mobile manipulator control, the controller communicates with the robot hardware via ROS.
 
+### Running the Flexiv Rizon4 Hardware Demo
+
+To run teleoperation on one physical Rizon4 arm, pass the robot serial, the host address on the robot LAN, and seven positive joint velocity and acceleration limits. The example does not enable the robot, clear faults, or move to Home at startup. Hold the right grip to follow the right controller. Press A to run the RDK Home primitive.
+
+```bash
+python scripts/hardware/teleop_flexiv_rizon4_hardware.py \
+    --robot-sn Rizon4-XXXXXX \
+    --network-interface <robot-lan-ip> \
+    --max-joint-velocity v1 v2 v3 v4 v5 v6 v7 \
+    --max-joint-acceleration a1 a2 a3 a4 a5 a6 a7
+```
+
+Velocity values are rad/s and acceleration values are rad/s². Add `--visualize_placo` to show the IK solution. Add `--auto-enable` only after the e-stop is released and the workspace is clear. A mounted Flexiv gripper can be enabled with `--gripper-device-name` and `--gripper-tool-name`. This demo uses the Rizon4 URDF in `assets/flexiv/rizon4/` and does not replace the existing Rizon4s simulation model.
+
 ## Data Collection
 
 ### Collecting Teleoperation Data
@@ -230,6 +244,7 @@ Hardware Control
 - [`dynamixel_sdk`](https://github.com/ROBOTIS-GIT/DynamixelSDK.git): Dynamixel control functions, Apache-2.0 License
 - [`ur_rtde`](https://gitlab.com/sdurobotics/ur_rtde): interface for controlling and receiving data from a UR robot, MIT License
 - [`ARX R5 SDK`](https://github.com/zhigenzhao/R5/tree/dev/python_pkg): Interface for controlling ARX R5 robotic arms
+- [`flexivrdk`](https://pypi.org/project/flexivrdk/): Flexiv RDK Python interface for Rizon hardware. Use the 1.9 release that matches the connected robot.
 
 ## License
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
